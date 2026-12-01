@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Vault — Strategi &amp; Funnel</title>
+  <!-- Google Fonts: Fredoka (Cartoon Headings/Buttons) & Nunito (Clean Readable Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cartoon: ['"Fredoka"', 'cursive', 'sans-serif'],
+            sans: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF7',
+            ink: '#2D2A32',
+            pastelMint: '#D8F8E1',
+            pastelMintActive: '#A7F3C2',
+            pastelButter: '#FFF0C2',
+            pastelLavender: '#EAE2FF',
+            pastelPink: '#FFDCE5',
+            pastelSky: '#D6F1FF',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ink: #2D2A32;
+      --cream: #FFFDF7;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Nunito', sans-serif;
+      background-image: radial-gradient(#DED8CE 1.6px, transparent 1.6px);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+    }
+
+    /* Cartoon Neo-Brutalist Outlines & Hard Offset Shadows */
+    .cartoon-box {
+      background-color: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .cartoon-pill {
+      border: 2.5px solid var(--ink);
+      box-shadow: 3.5px 3.5px 0px var(--ink);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.2s ease;
+    }
+
+    .cartoon-pill:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+
+    .cartoon-pill:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1.5px 1.5px 0px var(--ink);
+    }
+
+    /* Scattered / Crooked Card Styling ("Acak-Acakan Estetik") */
+    .scattered-card {
+      position: relative;
+      width: 87%;
+      max-width: 485px;
+      margin-left: var(--ml-mobile, 2%);
+      margin-right: var(--mr-mobile, auto);
+      transform: rotate(var(--rot, 0deg));
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink);
+      border-radius: 22px;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  z-index 0s;
+      z-index: 2;
+    }
+
+    @media (min-width: 768px) {
+      .scattered-card {
+        width: 475px;
+        margin-left: var(--ml-desktop, 2%);
+        margin-right: var(--mr-desktop, auto);
+      }
+    }
+
+    /* Straighten smoothly on hover so reading & clicking is effortless */
+    .scattered-card:hover {
+      transform: rotate(0deg) scale(1.025) translateY(-4px);
+      box-shadow: 9px 9px 0px var(--ink);
+      z-index: 20;
+    }
+
+    /* Cute Semi-Transparent Decorative Washi Tape Strip */
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: var(--tape-left, 50%);
+      transform: translateX(-50%) rotate(var(--tape-rot, -3deg));
+      width: 96px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      border-left: 2px dashed rgba(45, 42, 50, 0.35);
+      border-right: 2px dashed rgba(45, 42, 50, 0.35);
+      box-shadow: 0 2px 4px rgba(45, 42, 50, 0.12);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Jelly Bounce Keyframe Animation on Copy */
+    @keyframes jellyBounce {
+      0% { transform: rotate(0deg) scale(1, 1); }
+      22% { transform: rotate(-1.5deg) scale(1.06, 0.94); }
+      45% { transform: rotate(1.2deg) scale(0.96, 1.04); }
+      68% { transform: rotate(-0.6deg) scale(1.03, 0.98); }
+      85% { transform: rotate(0.3deg) scale(0.99, 1.01); }
+      100% { transform: rotate(0deg) scale(1.025) translateY(-4px); }
+    }
+
+    .animate-jelly {
+      animation: jellyBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Animated SVG Trail Dash Flow */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -40;
+      }
+    }
+
+    .winding-dash-line {
+      animation: dashFlow 2.2s linear infinite;
+    }
+
+    /* Gentle Floating Background Cartoon Doodles */
+    @keyframes floatDoodle {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(7deg);
+      }
+    }
+
+    .floating-doodle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatDoodle 6s ease-in-out infinite;
+    }
+
+    /* Bouncy Header Icon */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-5px) rotate(5deg); }
+    }
+
+    .bounce-icon {
+      display: inline-block;
+      animation: gentleBounce 2.5s ease-in-out infinite;
+    }
+
+    /* Highlighted Project Name Pill inside Prompt */
+    .project-pill-default {
+      display: inline-block;
+      background-color: #FFFFFF;
+      color: #2D2A32;
+      border: 2px solid #2D2A32;
+      border-radius: 8px;
+      padding: 0px 7px;
+      font-weight: 800;
+      font-size: 0.92em;
+      box-shadow: 2px 2px 0px #2D2A32;
+    }
+
+    .project-pill-custom {
+      display: inline-block;
+      background-color: #A7F3C2;
+      color: #2D2A32;
+      border: 2px solid #2D2A32;
+      border-radius: 8px;
+      padding: 0px 7px;
+      font-weight: 800;
+      font-size: 0.92em;
+      box-shadow: 2px 2px 0px #2D2A32;
+    }
+
+    /* Toast Pop Animation */
+    @keyframes toastBounceUp {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.9);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .toast-enter {
+      animation: toastBounceUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Confetti Canvas Overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-pastelButter selection:text-ink">
+  <!-- Canvas for Pastel Cartoon Confetti Burst -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Background Pastel Cartoon Doodles -->
+  <!-- 1. Top-Left Pastel Star -->
+  <svg class="floating-doodle top-8 left-3 sm:left-10 w-14 h-14 sm:w-16 sm:h-16 opacity-85" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+    <path d="M40 8L48.5 27.5L69.5 30L53.8 44.2L58.2 65L40 54.2L21.8 65L26.2 44.2L10.5 30L31.5 27.5L40 8Z" fill="#FFF0C2" stroke="#2D2A32" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="35" cy="36" r="2" fill="#2D2A32"/>
+    <circle cx="45" cy="36" r="2" fill="#2D2A32"/>
+    <path d="M37 42Q40 45 43 42" stroke="#2D2A32" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+
+  <!-- 2. Top-Right Pastel Cloud -->
+  <svg class="floating-doodle top-10 right-3 sm:right-12 w-20 h-14 sm:w-24 sm:h-16 opacity-85" style="animation-delay: -1.8s;" viewBox="0 0 110 72" fill="none" aria-hidden="true">
+    <path d="M26 56H82C93 56 101 48 101 38C101 28.8 94.2 21.3 85.3 20.2C82.4 11.4 74.2 5 64.5 5C54.2 5 45.6 12.1 43.3 21.7C40.7 20.6 37.9 20 35 20C23.4 20 14 29.4 14 41C14 49.3 19.3 56 26 56Z" fill="#D6F1FF" stroke="#2D2A32" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="48" cy="37" r="2.2" fill="#2D2A32"/>
+    <circle cx="62" cy="37" r="2.2" fill="#2D2A32"/>
+    <path d="M52 42Q55 45 58 42" stroke="#2D2A32" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+
+  <!-- 3. Mid-Left Squiggle -->
+  <svg class="floating-doodle top-1/2 left-2 sm:left-8 w-12 h-24 opacity-75" style="animation-delay: -2.6s;" viewBox="0 0 48 96" fill="none" aria-hidden="true">
+    <path d="M24 8C36 18 12 30 24 42C36 54 12 66 24 78C30 84 24 88 24 88" stroke="#2D2A32" stroke-width="4" stroke-linecap="round"/>
+    <path d="M24 8C36 18 12 30 24 42C36 54 12 66 24 78C30 84 24 88 24 88" stroke="#FFDCE5" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <!-- 4. Bottom-Right Pastel Sparkle -->
+  <svg class="floating-doodle bottom-20 right-4 sm:right-14 w-14 h-14 sm:w-16 sm:h-16 opacity-85" style="animation-delay: -4.1s;" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <path d="M32 6C34.5 21 43 29.5 58 32C43 34.5 34.5 43 32 58C29.5 43 21 34.5 6 32C21 29.5 29.5 21 32 6Z" fill="#EAE2FF" stroke="#2D2A32" stroke-width="3.5" stroke-linejoin="round"/>
+  </svg>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10 max-w-[1060px] mx-auto px-4 sm:px-6 pt-8 pb-28">
+    <!-- Cheerful Compact Header -->
+    <header class="text-center max-w-2xl mx-auto mb-7">
+      <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-pastelButter cartoon-pill font-cartoon text-xl sm:text-2xl font-bold text-ink mb-2.5">
+        <span>Prompt Vault</span>
+        <span class="bounce-icon">✨</span>
+      </div>
+      <p class="text-sm sm:text-base font-bold text-ink/75">
+        Papan harta karun prompt strategi &amp; funnel — ikuti jalur petanya dan klik untuk menyalin!
+      </p>
+    </header>
+
+    <!-- Simple Interactive Toolbar -->
+    <section aria-label="Kontrol dan Filter Prompt" class="cartoon-box rounded-[24px] p-4 sm:p-6 mb-10 bg-white relative z-20">
+      <!-- Live Project Name Input Bar -->
+      <div class="mb-5">
+        <label for="projectNameInput" class="block font-cartoon text-sm sm:text-base font-semibold text-ink mb-2">
+          Nama Project Kamu <span class="text-ink/55 font-sans text-xs font-bold">(Otomatis mengisi [ISI NAMA PROJECTNYA])</span>:
+        </label>
+        <div class="relative flex items-center">
+          <span class="absolute left-3.5 text-lg pointer-events-none" aria-hidden="true">✏️</span>
+          <input
+            id="projectNameInput"
+            type="text"
+            placeholder="Ketik nama projectmu di sini (opsional)..."
+            class="w-full pl-11 pr-11 py-3 rounded-2xl bg-cream border-[2.5px] border-ink shadow-[3.5px_3.5px_0px_#2D2A32] text-sm sm:text-base font-bold text-ink placeholder-ink/40 focus:outline-none focus:bg-pastelButter/35 transition"
+          />
+          <button
+            id="clearProjectBtn"
+            type="button"
+            title="Hapus nama project"
+            aria-label="Hapus nama project"
+            class="hidden absolute right-3 w-7 h-7 rounded-xl bg-pastelPink border-2 border-ink font-cartoon text-xs font-bold text-ink flex items-center justify-center hover:scale-105 active:scale-95 transition"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Pills & Progress Counter -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5 pt-4 border-t-2 border-dashed border-ink/20">
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn cartoon-pill px-3.5 py-2 rounded-xl font-cartoon text-xs sm:text-sm font-semibold bg-pastelButter text-ink"
+          >
+            Semua (25)
+          </button>
+          <button
+            type="button"
+            data-filter="target"
+            class="filter-btn cartoon-pill px-3.5 py-2 rounded-xl font-cartoon text-xs sm:text-sm font-semibold bg-white text-ink hover:bg-pastelSky/60"
+          >
+            🎯 Target Market (12)
+          </button>
+          <button
+            type="button"
+            data-filter="funnel"
+            class="filter-btn cartoon-pill px-3.5 py-2 rounded-xl font-cartoon text-xs sm:text-sm font-semibold bg-white text-ink hover:bg-pastelLavender/60"
+          >
+            💰 Product Funnel (13)
+          </button>
+        </div>
+
+        <!-- Copied Counter Pill & Salin Semua -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-pastelMint border-[2.5px] border-ink shadow-[3.5px_3.5px_0px_#2D2A32] font-cartoon text-xs sm:text-sm font-semibold text-ink">
+            <span>Tersalin:</span>
+            <span id="progressCount" class="font-bold">0 / 25</span>
+          </div>
+
+          <button
+            id="copyAllBtn"
+            type="button"
+            class="cartoon-pill px-3.5 py-2 rounded-xl bg-pastelSky hover:bg-pastelMintActive font-cartoon text-xs sm:text-sm font-semibold text-ink inline-flex items-center gap-1.5"
+          >
+            <span>📋 Salin Semua</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treasure Board Container: Dynamic SVG Winding Path + Scattered Crooked Prompt Cards -->
+    <main id="treasureBoard" class="relative w-full pt-4 pb-8">
+      <!-- Dynamic SVG Winding Path Layer behind cards -->
+      <svg
+        id="winding-path-svg"
+        class="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"
+        aria-hidden="true"
+      ></svg>
+
+      <!-- Scattered Zig-Zag Cards List -->
+      <div id="promptTrack" class="relative z-10 flex flex-col gap-12 sm:gap-14" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- Bouncy Pastel Toast Notification Container -->
+  <div
+    id="toastContainer"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"
+  ></div>
+
+  <script>
+    /**
+     * Exact 25 Prompts Data (preserving every word, line break, and numbering [1] to [25]).
+     */
+    const TARGET_PROMPT_BODY = [
+      'Saya membuat: [ISI NAMA PROJECTNYA]',
+      'Tolong analisa siapa saja target market yang cocok, layak dan mampu membeli produk/jasa saya ini.',
+      'Berikan saya rekomendasi target market yang profitable, sustainable, dan scalable',
+    ].join('\n');
+
+    const FUNNEL_PROMPT_BODY = [
+      'Saya membuat: [ISI NAMA PROJECTNYA]',
+      'Saya ingin memaksimalkan profit yang dihasilkan. Tolong bantu analisa dan buatkan saya Product Funnel dari produk ini mulai dari:',
+      '- Lead Magnet, Tripwire, Core Offer dan Profit Maximizer',
+      'Serta tentukan Upsell, Downsell, Crossell nya. Berikan saya alasan yang logis kenapa saya harus setuju dengan rekomendasi anda',
+    ].join('\n');
+
+    const TARGET_IDS = new Set([1, 3, 5, 7, 9, 11, 14, 16, 18, 20, 22, 24]);
+
+    // 5 Soft Pastel Card Shades alternating playfully
+    const PASTEL_PALETTE = [
+      { bg: 'bg-pastelMint', hex: '#D8F8E1' },      // Pastel Mint
+      { bg: 'bg-pastelButter', hex: '#FFF0C2' },    // Pastel Butter/Peach
+      { bg: 'bg-pastelLavender', hex: '#EAE2FF' },  // Pastel Lavender
+      { bg: 'bg-pastelPink', hex: '#FFDCE5' },      // Pastel Pink
+      { bg: 'bg-pastelSky', hex: '#D6F1FF' },       // Pastel Sky Blue
+    ];
+
+    /**
+     * Varied Organic Zig-Zag Scatter Pattern ("Acak-Acakan Estetik")
+     * Alternates left/right positions, margins, tilts, and washi tape placements across all 25 cards.
+     */
+    const SCATTER_PRESETS = [
+      { mlD: '2%', mrD: 'auto', mlM: '1%', mrM: 'auto', rot: '-2.5deg', tapeLeft: '48%', tapeRot: '-4deg' },
+      { mlD: 'auto', mrD: '3%', mlM: 'auto', mrM: '1%', rot: '2.8deg', tapeLeft: '54%', tapeRot: '3.5deg' },
+      { mlD: '14%', mrD: 'auto', mlM: '6%', mrM: 'auto', rot: '-1.6deg', tapeLeft: '36%', tapeRot: '-2.5deg' },
+      { mlD: 'auto', mrD: '11%', mlM: 'auto', mrM: '5%', rot: '2.1deg', tapeLeft: '64%', tapeRot: '4deg' },
+      { mlD: '1%', mrD: 'auto', mlM: '1%', mrM: 'auto', rot: '1.8deg', tapeLeft: '50%', tapeRot: '-3deg' },
+      { mlD: 'auto', mrD: '2%', mlM: 'auto', mrM: '1%', rot: '-2.4deg', tapeLeft: '44%', tapeRot: '2.5deg' },
+      { mlD: '18%', mrD: 'auto', mlM: '7%', mrM: 'auto', rot: '-2.1deg', tapeLeft: '60%', tapeRot: '-4.5deg' },
+      { mlD: 'auto', mrD: '15%', mlM: 'auto', mrM: '6%', rot: '1.7deg', tapeLeft: '40%', tapeRot: '3deg' },
+      { mlD: '4%', mrD: 'auto', mlM: '2%', mrM: 'auto', rot: '2.4deg', tapeLeft: '52%', tapeRot: '-2deg' },
+      { mlD: 'auto', mrD: '4%', mlM: 'auto', mrM: '2%', rot: '-1.9deg', tapeLeft: '38%', tapeRot: '4.5deg' },
+    ];
+
+    const PROMPTS = Array.from({ length: 25 }, (_, i) => {
+      const id = i + 1;
+      const isTarget = TARGET_IDS.has(id);
+      const palette = PASTEL_PALETTE[i % PASTEL_PALETTE.length];
+      const scatter = SCATTER_PRESETS[i % SCATTER_PRESETS.length];
+      return {
+        id,
+        category: isTarget ? 'target' : 'funnel',
+        badgeText: isTarget ? '🎯 Target Market' : '💰 Product Funnel',
+        body: isTarget ? TARGET_PROMPT_BODY : FUNNEL_PROMPT_BODY,
+        palette,
+        scatter,
+      };
+    });
+
+    // Application State
+    const STORAGE_KEY = 'cartoon_scatter_prompt_vault_v1';
+    const state = {
+      projectName: '',
+      filter: 'all',
+      copiedSet: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')),
+    };
+
+    // DOM Elements
+    const treasureBoard = document.getElementById('treasureBoard');
+    const windingSvg = document.getElementById('winding-path-svg');
+    const promptTrack = document.getElementById('promptTrack');
+    const projectNameInput = document.getElementById('projectNameInput');
+    const clearProjectBtn = document.getElementById('clearProjectBtn');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const progressCountEl = document.getElementById('progressCount');
+    const copyAllBtn = document.getElementById('copyAllBtn');
+    const toastContainer = document.getElementById('toastContainer');
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getExactCopyText(promptObj) {
+      const replacement = state.projectName.trim() || '[ISI NAMA PROJECTNYA]';
+      const replacedBody = promptObj.body.replace('[ISI NAMA PROJECTNYA]', replacement);
+      return `[${promptObj.id}] ${replacedBody}`;
+    }
+
+    function getCardPromptHtml(promptObj) {
+      const trimmed = state.projectName.trim();
+      const escapedBody = escapeHtml(promptObj.body);
+      const pillHtml = trimmed
+        ? `<span class="project-pill-custom">${escapeHtml(trimmed)}</span>`
+        : `<span class="project-pill-default">[ISI NAMA PROJECTNYA]</span>`;
+
+      const renderedBody = escapedBody.replace('[ISI NAMA PROJECTNYA]', pillHtml);
+      return `<span class="font-cartoon font-bold text-ink">[${promptObj.id}]</span> ${renderedBody}`;
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          // Fallback below
+        }
+      }
+
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    /**
+     * Dynamic SVG Winding Path Generator:
+     * Calculates center coordinates of each visible card inside #treasureBoard
+     * and draws layered smooth cubic Bezier curves + waypoint badges + active copied highlights.
+     */
+    function drawWindingPath() {
+      const boardRect = treasureBoard.getBoundingClientRect();
+      const cards = Array.from(promptTrack.querySelectorAll('.scattered-card'));
+
+      windingSvg.innerHTML = '';
+      if (cards.length === 0) return;
+
+      const boardW = boardRect.width;
+      const boardH = boardRect.height;
+      windingSvg.setAttribute('viewBox', `0 0 ${boardW} ${boardH}`);
+
+      const points = cards.map((card) => {
+        const rect = card.getBoundingClientRect();
+        const id = parseInt(card.dataset.cardId, 10);
+        return {
+          id,
+          x: rect.left - boardRect.left + rect.width / 2,
+          y: rect.top - boardRect.top + rect.height / 2,
+          isCopied: state.copiedSet.has(id),
+        };
+      });
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+
+      // Draw connecting cubic Bezier segments between consecutive cards
+      for (let i = 0; i < points.length - 1; i++) {
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const dy = p2.y - p1.y;
+        const dx = p2.x - p1.x;
+
+        // Playful wide S-curve control points
+        const cp1x = p1.x + dx * 0.15;
+        const cp1y = p1.y + dy * 0.55;
+        const cp2x = p2.x - dx * 0.15;
+        const cp2y = p2.y - dy * 0.55;
+
+        const d = `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+        const segmentActive = p1.isCopied || p2.isCopied;
+
+        // 1. Soft pastel wide under-glow stroke
+        const underStroke = document.createElementNS(svgNS, 'path');
+        underStroke.setAttribute('d', d);
+        underStroke.setAttribute('fill', 'none');
+        underStroke.setAttribute('stroke', segmentActive ? '#A7F3C2' : '#FFE39F');
+        underStroke.setAttribute('stroke-width', segmentActive ? '14' : '11');
+        underStroke.setAttribute('stroke-linecap', 'round');
+        underStroke.setAttribute('opacity', segmentActive ? '0.95' : '0.75');
+        windingSvg.appendChild(underStroke);
+
+        // 2. Bold charcoal cartoon dashed trail line
+        const dashStroke = document.createElementNS(svgNS, 'path');
+        dashStroke.setAttribute('d', d);
+        dashStroke.setAttribute('fill', 'none');
+        dashStroke.setAttribute('stroke', '#2D2A32');
+        dashStroke.setAttribute('stroke-width', '3.5');
+        dashStroke.setAttribute('stroke-dasharray', '10 10');
+        dashStroke.setAttribute('stroke-linecap', 'round');
+        dashStroke.setAttribute('class', 'winding-dash-line');
+        windingSvg.appendChild(dashStroke);
+
+        // 3. Cute circular cartoon waypoint badge at curve midpoint (t = 0.5)
+        const midX = 0.125 * p1.x + 0.375 * cp1x + 0.375 * cp2x + 0.125 * p2.x;
+        const midY = 0.125 * p1.y + 0.375 * cp1y + 0.375 * cp2y + 0.125 * p2.y;
+
+        const waypointGroup = document.createElementNS(svgNS, 'g');
+        const circle = document.createElementNS(svgNS, 'circle');
+        circle.setAttribute('cx', midX.toFixed(1));
+        circle.setAttribute('cy', midY.toFixed(1));
+        circle.setAttribute('r', '9');
+        circle.setAttribute('fill', segmentActive ? '#A7F3C2' : '#FFF0C2');
+        circle.setAttribute('stroke', '#2D2A32');
+        circle.setAttribute('stroke-width', '2.5');
+        waypointGroup.appendChild(circle);
+
+        const innerDot = document.createElementNS(svgNS, 'circle');
+        innerDot.setAttribute('cx', midX.toFixed(1));
+        innerDot.setAttribute('cy', midY.toFixed(1));
+        innerDot.setAttribute('r', '3');
+        innerDot.setAttribute('fill', '#2D2A32');
+        waypointGroup.appendChild(innerDot);
+
+        windingSvg.appendChild(waypointGroup);
+      }
+
+      // Draw anchor circles behind each card center
+      points.forEach((pt) => {
+        const anchor = document.createElementNS(svgNS, 'circle');
+        anchor.setAttribute('cx', pt.x.toFixed(1));
+        anchor.setAttribute('cy', pt.y.toFixed(1));
+        anchor.setAttribute('r', '11');
+        anchor.setAttribute('fill', pt.isCopied ? '#A7F3C2' : '#FFFFFF');
+        anchor.setAttribute('stroke', '#2D2A32');
+        anchor.setAttribute('stroke-width', '3');
+        windingSvg.appendChild(anchor);
+      });
+    }
+
+    /**
+     * HTML5 Canvas Pastel Cartoon Confetti Burst (22 colorful circles, stars & triangles)
+     */
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchPastelConfetti(originX, originY) {
+      const pastelColors = ['#D8F8E1', '#FFF0C2', '#EAE2FF', '#FFDCE5', '#D6F1FF'];
+      const shapes = ['circle', 'star', 'triangle'];
+
+      for (let i = 0; i < 22; i++) {
+        const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.45;
+        const speed = 3.6 + Math.random() * 5.2;
+        confettiParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.4,
+          gravity: 0.22,
+          size: 5.5 + Math.random() * 4.5,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.22,
+          color: pastelColors[i % pastelColors.length],
+          shape: shapes[i % shapes.length],
+          alpha: 1,
+          decay: 0.018 + Math.random() * 0.01,
+        });
+      }
+
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function drawStar(c, r) {
+      c.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const outerX = Math.cos((18 + i * 72) * (Math.PI / 180)) * r;
+        const outerY = -Math.sin((18 + i * 72) * (Math.PI / 180)) * r;
+        const innerX = Math.cos((54 + i * 72) * (Math.PI / 180)) * (r * 0.48);
+        const innerY = -Math.sin((54 + i * 72) * (Math.PI / 180)) * (r * 0.48);
+        if (i === 0) c.moveTo(outerX, outerY);
+        else c.lineTo(outerX, outerY);
+        c.lineTo(innerX, innerY);
+      }
+      c.closePath();
+      c.fill();
+      c.stroke();
+    }
+
+    function drawTriangle(c, r) {
+      c.beginPath();
+      for (let i = 0; i < 3; i++) {
+        const a = (i * 120 - 90) * (Math.PI / 180);
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        if (i === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      }
+      c.closePath();
+      c.fill();
+      c.stroke();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.rotation += p.vRot;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) return;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = '#2D2A32';
+        ctx.lineWidth = 1.7;
+
+        if (p.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (p.shape === 'star') {
+          drawStar(ctx, p.size);
+        } else {
+          drawTriangle(ctx, p.size);
+        }
+
+        ctx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter((p) => p.alpha > 0);
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    /**
+     * Bouncy Pastel Toast Notification
+     */
+    function showCartoonToast(message) {
+      while (toastContainer.children.length >= 2) {
+        toastContainer.firstChild.remove();
+      }
+
+      const toast = document.createElement('div');
+      toast.className =
+        'toast-enter pointer-events-auto px-5 py-3 rounded-2xl bg-pastelMintActive border-[2.5px] border-ink shadow-[4px_4px_0px_#2D2A32] font-cartoon text-sm font-semibold text-ink text-center';
+      toast.textContent = message;
+
+      toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(12px)';
+        setTimeout(() => toast.remove(), 260);
+      }, 2200);
+    }
+
+    function saveAndSyncProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.copiedSet]));
+      progressCountEl.textContent = `${state.copiedSet.size} / 25`;
+    }
+
+    /**
+     * Renders the scattered crooked prompt cards and triggers SVG path redraw.
+     */
+    function renderCards() {
+      const visiblePrompts = PROMPTS.filter(
+        (p) => state.filter === 'all' || p.category === state.filter
+      );
+
+      promptTrack.innerHTML = '';
+
+      visiblePrompts.forEach((promptObj) => {
+        const isCopied = state.copiedSet.has(promptObj.id);
+        const s = promptObj.scatter;
+
+        const card = document.createElement('article');
+        card.id = `card-${promptObj.id}`;
+        card.dataset.cardId = promptObj.id;
+        card.className = `scattered-card ${promptObj.palette.bg} p-5 sm:p-6`;
+        card.style.setProperty('--ml-desktop', s.mlD);
+        card.style.setProperty('--mr-desktop', s.mrD);
+        card.style.setProperty('--ml-mobile', s.mlM);
+        card.style.setProperty('--mr-mobile', s.mrM);
+        card.style.setProperty('--rot', s.rot);
+
+        card.innerHTML = `
+          <!-- Decorative Washi Tape Strip -->
+          <div class="washi-tape" style="--tape-left: ${s.tapeLeft}; --tape-rot: ${s.tapeRot};"></div>
+
+          <!-- Top Badges Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-white border-[2.5px] border-ink font-cartoon text-xs sm:text-sm font-bold text-ink shadow-[2.5px_2.5px_0px_#2D2A32]">
+                #${promptObj.id}
+              </span>
+              <span class="px-3 py-1 rounded-xl bg-white/85 border-2 border-ink font-cartoon text-xs font-semibold text-ink">
+                ${promptObj.badgeText}
+              </span>
+            </div>
+
+            <!-- Copied Checkmark Sticker Badge -->
+            <span
+              data-sticker-id="${promptObj.id}"
+              class="${
+                isCopied ? 'inline-flex' : 'hidden'
+              } items-center px-2.5 py-0.5 rounded-full bg-pastelMintActive border-2 border-ink font-cartoon text-[11px] font-bold text-ink shadow-[2px_2px_0px_#2D2A32]"
+            >
+              ✓ Tersalin
+            </span>
+          </div>
+
+          <!-- Exact Prompt Text -->
+          <div
+            data-body-id="${promptObj.id}"
+            class="bg-white/80 rounded-2xl border-2 border-ink/20 p-3.5 sm:p-4 text-sm sm:text-[15px] font-semibold leading-relaxed text-ink whitespace-pre-line mb-4"
+          >${getCardPromptHtml(promptObj)}</div>
+
+          <!-- Bouncy Copy Button Row -->
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[11px] sm:text-xs font-bold text-ink/60">
+              Double-klik kartu / klik tombol
+            </span>
+            <button
+              type="button"
+              data-copy-btn="${promptObj.id}"
+              class="cartoon-pill px-4 py-2 rounded-xl ${
+                isCopied ? 'bg-pastelMintActive' : 'bg-white'
+              } hover:bg-pastelMintActive font-cartoon text-xs sm:text-sm font-semibold text-ink inline-flex items-center gap-1.5"
+            >
+              ${isCopied ? 'Tersalin! 🎉' : '📋 Salin Prompt'}
+            </button>
+          </div>
+        `;
+
+        promptTrack.appendChild(card);
+      });
+
+      requestAnimationFrame(drawWindingPath);
+    }
+
+    function refreshPromptTexts() {
+      PROMPTS.forEach((promptObj) => {
+        const bodyEl = document.querySelector(`[data-body-id="${promptObj.id}"]`);
+        if (bodyEl) {
+          bodyEl.innerHTML = getCardPromptHtml(promptObj);
+        }
+      });
+      requestAnimationFrame(drawWindingPath);
+    }
+
+    /**
+     * Executes Copy + Jelly Bounce + Confetti Burst + Button Morph + Path Highlight + Toast
+     */
+    async function triggerCardCopy(promptId, clickX, clickY) {
+      const promptObj = PROMPTS.find((p) => p.id === promptId);
+      if (!promptObj) return;
+
+      const textToCopy = getExactCopyText(promptObj);
+      const success = await copyToClipboard(textToCopy);
+      if (!success) return;
+
+      // 1. Trigger cartoon jelly-bounce animation on card
+      const cardEl = document.getElementById(`card-${promptId}`);
+      if (cardEl) {
+        cardEl.classList.remove('animate-jelly');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('animate-jelly');
+      }
+
+      // 2. Spawn 22 pastel cartoon confetti particles from click position
+      launchPastelConfetti(clickX, clickY);
+
+      // 3. Persist copied status & update winding path highlight
+      state.copiedSet.add(promptId);
+      saveAndSyncProgress();
+      drawWindingPath();
+
+      const stickerEl = document.querySelector(`[data-sticker-id="${promptId}"]`);
+      if (stickerEl) {
+        stickerEl.classList.remove('hidden');
+        stickerEl.classList.add('inline-flex');
+      }
+
+      // 4. Update button state to "Tersalin! 🎉" with mint-green pastel fill
+      const btnEl = document.querySelector(`[data-copy-btn="${promptId}"]`);
+      if (btnEl) {
+        btnEl.classList.remove('bg-white');
+        btnEl.classList.add('bg-pastelMintActive');
+        btnEl.textContent = 'Tersalin! 🎉';
+      }
+
+      // 5. Show bouncy pastel toast notification at bottom
+      showCartoonToast(`Prompt #[${promptId}] berhasil disalin!`);
+    }
+
+    // Copy button click handler
+    promptTrack.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-copy-btn]');
+      if (!btn) return;
+      const promptId = parseInt(btn.dataset.copyBtn, 10);
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      triggerCardCopy(promptId, x, y);
+    });
+
+    // Double-click anywhere on card handler
+    promptTrack.addEventListener('dblclick', (e) => {
+      const card = e.target.closest('.scattered-card');
+      if (!card) return;
+      const promptId = parseInt(card.dataset.cardId, 10);
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      triggerCardCopy(promptId, x, y);
+    });
+
+    // Live Project Name Replacement
+    projectNameInput.addEventListener('input', (e) => {
+      state.projectName = e.target.value;
+      clearProjectBtn.classList.toggle('hidden', state.projectName.length === 0);
+      refreshPromptTexts();
+    });
+
+    clearProjectBtn.addEventListener('click', () => {
+      state.projectName = '';
+      projectNameInput.value = '';
+      clearProjectBtn.classList.add('hidden');
+      projectNameInput.focus();
+      refreshPromptTexts();
+    });
+
+    // Filter Pills Interaction
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-pastelButter');
+          b.classList.add('bg-white');
+        });
+        btn.classList.remove('bg-white');
+        btn.classList.add('bg-pastelButter');
+
+        state.filter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    // Copy All Visible Prompts
+    copyAllBtn.addEventListener('click', async (e) => {
+      const visiblePrompts = PROMPTS.filter(
+        (p) => state.filter === 'all' || p.category === state.filter
+      );
+      if (visiblePrompts.length === 0) return;
+
+      const combinedText = visiblePrompts.map((p) => getExactCopyText(p)).join('\n\n');
+      const ok = await copyToClipboard(combinedText);
+      if (!ok) return;
+
+      const rect = copyAllBtn.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      launchPastelConfetti(x, y);
+
+      visiblePrompts.forEach((p) => state.copiedSet.add(p.id));
+      saveAndSyncProgress();
+      renderCards();
+      showCartoonToast(`Semua ${visiblePrompts.length} prompt berhasil disalin!`);
+    });
+
+    // Keep SVG winding path perfectly aligned on resize and font load
+    const boardObserver = new ResizeObserver(() => {
+      requestAnimationFrame(drawWindingPath);
+    });
+    boardObserver.observe(treasureBoard);
+    window.addEventListener('resize', () => requestAnimationFrame(drawWindingPath));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => requestAnimationFrame(drawWindingPath));
+    }
+
+    // Initial Render
+    saveAndSyncProgress();
+    renderCards();
+  </script>
+</body>
+</html>
